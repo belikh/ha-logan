@@ -2,55 +2,200 @@
   "config": {
     "step": {
       "user": {
-        "title": "City of Logan",
-        "data": {
-          "mode": "Mode"
-        }
-      },
-      "all": {
-        "title": "All layers",
-        "data": {
-          "scan_interval_hours": "Refresh interval (hours)"
-        }
-      },
-      "waste": {
-        "title": "Waste collection days",
-        "data": {
-          "address": "Address",
-          "scan_interval_hours": "Refresh interval (hours)"
-        }
-      },
-      "single": {
-        "title": "Single layer",
-        "data": {
-          "layer_title": "Layer title",
-          "scan_interval_hours": "Refresh interval (hours)"
-        }
-      },
-      "nearby": {
-        "title": "Nearby status",
+        "title": "Logan City Council",
+        "description": "Select a Home Assistant zone to monitor local Logan City Council services, alerts, weather, river levels, planning activity, and waste schedules.",
         "data": {
           "zone": "Zone",
-          "radius_km": "Radius (km)",
-          "scan_interval_hours": "Refresh interval (hours)"
+          "radius_km": "Local radius (km)",
+          "bushfire_radius_km": "Bushfire warning radius (km)",
+          "address": "Waste address (optional)"
+        },
+        "data_description": {
+          "zone": "Home Assistant zone providing the latitude and longitude for all proximity lookups.",
+          "radius_km": "Search radius for development applications, operational works, and recent planning counts (1 to 50 km).",
+          "bushfire_radius_km": "Search radius for Queensland Fire Department bushfire warnings (5 to 100 km).",
+          "address": "Leave blank to auto-detect your property waste schedule from the zone coordinates."
+        }
+      },
+      "confirm": {
+        "title": "Confirm waste collection schedule",
+        "description": "{waste_summary}",
+        "data": {
+          "address": "Waste address (optional)"
+        },
+        "data_description": {
+          "address": "Confirm the matched Council address, enter a different address, or clear the field to continue without a bin schedule."
+        }
+      },
+      "reconfigure": {
+        "title": "Reconfigure Logan City Council",
+        "description": "Update your monitored zone, proximity radii, or waste collection address.",
+        "data": {
+          "zone": "Zone",
+          "radius_km": "Local radius (km)",
+          "bushfire_radius_km": "Bushfire warning radius (km)",
+          "address": "Waste address (optional)"
+        },
+        "data_description": {
+          "zone": "Home Assistant zone providing coordinates for proximity lookups.",
+          "radius_km": "Search radius for local development applications, operational works, and recent planning counts.",
+          "bushfire_radius_km": "Search radius for Queensland Fire Department bushfire warnings.",
+          "address": "Leave blank to auto-detect from the zone coordinates."
         }
       }
     },
-    "abort": {
-      "already_configured": "This instance is already configured."
-    },
     "error": {
-      "address_required": "Address is required.",
-      "title_required": "Layer title is required."
+      "invalid_zone": "The selected zone does not exist or has no latitude/longitude coordinates.",
+      "address_not_found": "No Logan waste schedule matched that address. Check the spelling or leave blank to use zone coordinates.",
+      "cannot_connect": "Unable to reach Logan City Council Open Data. Please try again."
+    },
+    "abort": {
+      "already_configured": "This zone and waste address combination is already configured.",
+      "reconfigure_successful": "Logan City Council configuration updated."
     }
   },
   "options": {
     "step": {
       "init": {
-        "title": "Logan options",
+        "title": "Logan City Council options",
+        "description": "Adjust monitored location, search radii, and polling intervals.",
         "data": {
-          "scan_interval_hours": "Refresh interval (hours)"
+          "zone": "Zone",
+          "address": "Waste address (optional)",
+          "radius_km": "Local radius (km)",
+          "bushfire_radius_km": "Bushfire warning radius (km)",
+          "emergency_interval_min": "Emergency and river refresh interval (minutes)",
+          "environment_interval_min": "Weather and dam refresh interval (minutes)",
+          "community_interval_hours": "Community and waste refresh interval (hours)"
+        },
+        "data_description": {
+          "zone": "Home Assistant zone used for all proximity calculations.",
+          "address": "Leave blank to auto-detect from the selected zone coordinates.",
+          "radius_km": "Radius for development applications, operational works, and recent planning counts (1 to 50 km).",
+          "bushfire_radius_km": "Radius for QFD bushfire warnings (5 to 100 km).",
+          "emergency_interval_min": "Polling interval for QFD bushfires, WMIP river gauges, and emergency services (5 to 60 min).",
+          "environment_interval_min": "Polling interval for BoM observations and Seqwater dams (15 to 180 min).",
+          "community_interval_hours": "Polling interval for waste, planning, property profile, amenities, and holidays (1 to 48 h)."
         }
+      }
+    },
+    "error": {
+      "invalid_zone": "The selected zone does not exist or has no latitude/longitude coordinates."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "bushfire_warnings": {
+        "name": "Bushfire warnings"
+      },
+      "nearest_river_level": {
+        "name": "Nearest river level"
+      },
+      "nearest_emergency_service": {
+        "name": "Nearest emergency service"
+      },
+      "bom_temperature": {
+        "name": "Temperature"
+      },
+      "bom_rain_since_9am": {
+        "name": "Rain since 9am"
+      },
+      "bom_humidity": {
+        "name": "Humidity"
+      },
+      "bom_wind_speed": {
+        "name": "Wind speed"
+      },
+      "bom_wind_gust": {
+        "name": "Wind gust"
+      },
+      "bom_pressure": {
+        "name": "Pressure"
+      },
+      "dam_wyaralong": {
+        "name": "Wyaralong Dam"
+      },
+      "dam_hinze": {
+        "name": "Hinze Dam"
+      },
+      "dam_leslie_harrison": {
+        "name": "Leslie Harrison Dam"
+      },
+      "dam_wivenhoe": {
+        "name": "Wivenhoe Dam"
+      },
+      "dam_somerset": {
+        "name": "Somerset Dam"
+      },
+      "next_bin_collection": {
+        "name": "Next bin collection"
+      },
+      "next_recycling_collection": {
+        "name": "Next recycling collection"
+      },
+      "next_green_waste_collection": {
+        "name": "Next green waste collection"
+      },
+      "bin_day": {
+        "name": "Bin day"
+      },
+      "this_week_bins": {
+        "name": "This week's bins"
+      },
+      "development_applications": {
+        "name": "Development applications"
+      },
+      "operational_works": {
+        "name": "Active operational works"
+      },
+      "decided_da_count_recent": {
+        "name": "Decided DAs (this year)"
+      },
+      "building_works_count_recent": {
+        "name": "Building works (this year)"
+      },
+      "plumbing_apps_count_recent": {
+        "name": "Plumbing applications (this year)"
+      },
+      "nearest_library": {
+        "name": "Nearest library"
+      },
+      "nearest_park": {
+        "name": "Nearest park"
+      },
+      "council_division": {
+        "name": "Council division"
+      },
+      "planning_zone": {
+        "name": "Planning zone"
+      }
+    },
+    "binary_sensor": {
+      "bushfire_warning_nearby": {
+        "name": "Bushfire warning nearby"
+      },
+      "put_bins_out_tonight": {
+        "name": "Put bins out tonight"
+      },
+      "recycling_out_tonight": {
+        "name": "Recycling out tonight"
+      },
+      "green_waste_out_tonight": {
+        "name": "Green waste out tonight"
+      },
+      "qld_public_holiday": {
+        "name": "QLD public holiday"
+      },
+      "qld_school_holidays": {
+        "name": "QLD school holidays"
+      }
+    },
+    "calendar": {
+      "waste_calendar": {
+        "name": "Waste collection"
+      },
+      "holidays_calendar": {
+        "name": "QLD holidays"
       }
     }
   }
