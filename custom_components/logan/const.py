@@ -113,7 +113,7 @@ WMIP_VAR_WATER_LEVEL = "100.00"
 WMIP_LOOKBACK_HOURS = 6
 
 # Bureau of Meteorology (BoM) AWS observations around Logan
-URL_BOM_OBS = "https://www.bom.gov.au/fwo/IDQ60801/IDQ60801.{wmo_id}.json"
+URL_BOM_OBS = "https://reg.bom.gov.au/fwo/IDQ60801/IDQ60801.{wmo_id}.json"
 BOM_STATIONS: tuple[tuple[str, str, float, float], ...] = (
     ("94419", "Greenbank (Defence)", -27.7, 153.0),
     ("94575", "Archerfield", -27.6, 153.0),

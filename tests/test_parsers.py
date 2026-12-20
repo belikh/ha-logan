@@ -155,7 +155,7 @@ def test_select_nearest_bom_station_and_parse_observation() -> None:
     assert parse_bom_observation({}, "94419", SAMPLE_LAT, SAMPLE_LON) is None
 
 
-def test_parse_seqwater_dams_html_keeps_first_row_per_dam() -> None:
+def test_parse_seqwater_dams_html_handles_tooltips_and_flood_rows() -> None:
     dams = parse_seqwater_dams_html(SAMPLE_SEQWATER_HTML)
     assert set(dams) == {
         "wyaralong",
@@ -164,11 +164,19 @@ def test_parse_seqwater_dams_html_keeps_first_row_per_dam() -> None:
         "wivenhoe",
         "somerset",
     }
+    assert dams["wyaralong"].name == "Wyaralong"
     assert dams["wyaralong"].percentage == 101.0
     assert dams["wyaralong"].source_id == "130"
     assert dams["hinze"].percentage == 100.1
-    assert dams["wivenhoe"].percentage == 83.1
+    assert dams["hinze"].source_id == "142"
+    assert dams["leslie_harrison"].percentage == 80.1
+    assert dams["leslie_harrison"].source_id == "131"
+    assert dams["somerset"].name == "Somerset"
     assert dams["somerset"].percentage == 79.9
+    assert dams["somerset"].source_id == "127"
+    assert dams["wivenhoe"].name == "Wivenhoe"
+    assert dams["wivenhoe"].percentage == 83.1
+    assert dams["wivenhoe"].source_id == "490"
 
 
 def test_parse_nager_holidays_filters_to_qld_and_dedupes() -> None:

@@ -146,7 +146,7 @@ _PROPERTY_OUT_FIELDS = ",".join(
 )
 
 _RETRYABLE_STATUSES = frozenset({429, 500, 502, 503, 504})
-_USER_AGENT = "ha-logan/1.0 (+https://github.com/belikh/ha-logan)"
+_USER_AGENT = "HomeAssistant-Logan/1.0 (+https://github.com/belikh/ha-logan)"
 
 
 class LoganApiError(Exception):
@@ -459,17 +459,17 @@ class _SeqwaterTableParser(HTMLParser):
         if not self._in_row:
             return
 
-        if tag == "a" and href.startswith("/dams/"):
+        if tag == "a" and href.startswith("/dams/") and self._current_slug is None:
             slug = href.removeprefix("/dams/").strip("/").lower()
             if slug:
                 self._current_slug = slug
                 self._in_dam_link = True
                 self._buf = []
-        elif tag == "a" and "source=" in href:
+        elif tag == "a" and "source=" in href and self._current_source_id is None:
             match = re.search(r"source=(\d+)", href)
             if match:
                 self._current_source_id = match.group(1)
-        elif tag == "td" and "percent" in cls.split():
+        elif tag == "td" and "percent" in cls.split() and self._current_pct is None:
             self._in_pct_cell = True
             self._buf = []
 
@@ -504,14 +504,17 @@ class _SeqwaterTableParser(HTMLParser):
 def parse_seqwater_dams_html(html_text: str) -> dict[str, DamLevel]:
     """Parse Seqwater dam-levels HTML for key Logan/SEQ supply dams.
 
-    Uses the first table row encountered for each dam so trailing secondary
-    tables (e.g. ``Wivenhoe 0.0%``) never overwrite the live storage level.
+    Only consumes rows carrying a ``source=`` historical link (the primary
+    drinking-water supply table) so flood-mitigation compartment tables are
+    ignored.
     """
     parser = _SeqwaterTableParser()
     parser.feed(html_text)
     parser.close()
     dams: dict[str, DamLevel] = {}
     for slug, dam_name, pct, source_id in parser.rows:
+        if source_id is None:
+            continue
         slug_key = slug.replace("-", "_")
         lowered = dam_name.lower()
         for key, target in SEQWATER_TARGET_DAMS.items():

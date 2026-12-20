@@ -46,7 +46,7 @@ Setup uses a two-step flow with native **Configure** (options) and **Reconfigure
    * - |check-l| |check-d| Confirm
      - Review the matched Council address, bin day, recycling week, and green waste subscription. Enter a different address or clear the field to continue without a bin schedule.
 
-You can adjust the zone, radii, waste address, or polling intervals at any time. Defaults poll emergency and river feeds every 10 minutes (5 to 60 min), weather every 30 minutes (15 to 180 min), Seqwater dams every 6 hours, and community and waste feeds every 6 hours (1 to 48 h).
+You can adjust the zone, radii, waste address, or polling intervals at any time. Emergency and river feeds poll every 10 minutes (5 to 60 min). Weather polls every 30 minutes (15 to 180 min), Seqwater dams every 6 hours, and community and waste feeds every 6 hours (1 to 48 h).
 
 |
 

@@ -173,20 +173,36 @@ SAMPLE_SEQWATER_HTML = """
   <tr>
     <td>
       <a href="/dams/hinze">Hinze</a>
-      <a class="historical-link" href="/historic-dam-levels#source=109">History</a>
+      <a class="historical-link" href="/historic-dam-levels#source=142">History</a>
     </td>
     <td class="percent">100.1%</td>
   </tr>
   <tr>
     <td>
       <a href="/dams/leslie-harrison">Leslie Harrison</a>
+      <a class="historical-link" href="/historic-dam-levels#source=131">History</a>
     </td>
     <td class="percent">80.1%</td>
   </tr>
   <tr>
     <td>
+      <a href="/dams/somerset">Somerset</a>
+      <span class="tooltip hidden">
+        Temporary FSL for <a href="/dams/somerset">Somerset Dam</a>
+        and <a href="/dams/wivenhoe">Wivenhoe Dam</a>.
+      </span>
+      <a class="historical-link" href="/historic-dam-levels#source=127">History</a>
+    </td>
+    <td class="percent">79.9%</td>
+  </tr>
+  <tr>
+    <td>
       <a href="/dams/wivenhoe">Wivenhoe</a>
-      <a class="historical-link" href="/historic-dam-levels#source=129">History</a>
+      <span class="tooltip hidden">
+        Temporary FSL for <a href="/dams/somerset">Somerset Dam</a>
+        and <a href="/dams/wivenhoe">Wivenhoe Dam</a>.
+      </span>
+      <a class="historical-link" href="/historic-dam-levels#source=490">History</a>
     </td>
     <td class="percent">83.1%</td>
   </tr>
@@ -194,11 +210,15 @@ SAMPLE_SEQWATER_HTML = """
     <td>
       <a href="/dams/somerset">Somerset</a>
     </td>
-    <td class="percent">79.9%</td>
+    <td class="percent">0.1%</td>
+    <td class="percent">99.9%</td>
   </tr>
   <tr>
-    <td><a href="/dams/wivenhoe">Wivenhoe</a></td>
+    <td>
+      <a href="/dams/wivenhoe">Wivenhoe</a>
+    </td>
     <td class="percent">0.0%</td>
+    <td class="percent">100.0%</td>
   </tr>
 </table>
 """
